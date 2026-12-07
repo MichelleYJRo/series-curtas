@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minhas séries curtas chinesas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121013" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Séries curtas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: catálogo pessoal, direto, rápido de tocar no celular
+   IDEA: a prateleira de um app de microdramas — capas verticais em grade
+   PICTURE: as próprias capas 3:4 em grade de 2 colunas
+   COLOUR and TYPE: branco + tinta, vermelho cinábrio de acento, verde só para "assistida"; Figtree + CJK do sistema
+   LAYOUT: cabeçalho fixo com busca e abas, grade, telas de detalhe empilhadas */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121013);--ink:light-dark(#1b1716,#f3efec);--mut:light-dark(#77706c,#a39b97);
+--card:light-dark(#f5f1ef,#1f1b21);--line:light-dark(#e7e1dd,#2e2930);--acc:light-dark(#c8202f,#ff5a5f);
+--ok:light-dark(#178a4a,#2fbf6b);--okbg:light-dark(#e3f5ea,#123222);--ph:light-dark(#ebe4e0,#2a2530);--warn:light-dark(#fff3d6,#3a2f12);--warnink:light-dark(#7a5300,#f0c96a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+h1{font-size:20px;line-height:1.15;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--acc)}
+#q{width:100%;font:16px Figtree,system-ui,sans-serif;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tabs button{flex:1;text-align:center;min-height:44px;border-radius:12px;font-weight:600;background:var(--card)}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.back{min-height:44px;font-weight:700;color:var(--acc);font-size:17px}
+main{padding:14px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;background:var(--card);font-weight:600;font-size:14px}
+.chip.on{background:var(--acc);color:#fff}
+.count{font-size:14px;color:var(--mut);margin-inline-end:auto}
+.count b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,calc(50% - 6px)),1fr));gap:14px 12px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cover{display:block;width:100%;aspect-ratio:3/4;position:relative;background:var(--ph)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;font-size:38px;background:var(--ph)}
+.badge{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.68);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px}
+.cbody{padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.t{font-weight:800;font-size:15px;line-height:1.25}
+.zh{color:var(--mut);font-size:13px;line-height:1.35}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--warn);color:var(--warnink)}
+.cast{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.who{display:flex;align-items:center;gap:7px;min-height:36px;width:100%}
+.who b{font-size:13px;display:block;line-height:1.2}.who small{font-size:12px;color:var(--mut);display:block;line-height:1.2}
+.av{flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--ph);display:grid;place-items:center;font-size:16px}
+.av img{width:100%;height:100%;object-fit:cover}
+.watch{margin-top:auto;min-height:44px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:14px;text-align:center;background:var(--bg)}
+.watch.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.card.on{background:var(--okbg)}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.actors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.acard{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ahead{display:flex;gap:12px;align-items:center;width:100%}
+.ahead .av{width:64px;height:64px;font-size:30px}
+.py{font-size:22px;font-weight:800;line-height:1.1}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:14px}
+.facts dt{color:var(--mut)}.facts dd{margin:0}
+.pend{color:var(--mut);font-style:italic}
+.warn{background:var(--warn);color:var(--warnink);border-radius:10px;padding:8px 10px;font-size:13px}
+.couple{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;display:flex;gap:10px;align-items:center;font-size:13px}
+.couple .ph2{width:56px;height:56px;border-radius:10px;background:var(--ph);display:grid;place-items:center;font-size:20px;flex:none;overflow:hidden}
+.couple .ph2 img{width:100%;height:100%;object-fit:cover}
+.obs{font-size:13px;color:var(--mut)}
+.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.mini{flex:none;width:92px;scroll-snap-align:start;font-size:12px;font-weight:600;line-height:1.25}
+.mini .cover{border-radius:8px;overflow:hidden;margin-bottom:4px}
+.mini .ph{font-size:24px}
+.more{min-height:44px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px;text-align:center;width:100%}
+.hero{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:22px}
+.hero .cover{border-radius:14px;overflow:hidden}
+.hero h2{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.hero .zh{font-size:16px}
+.big{width:140px;height:140px;border-radius:50%;overflow:hidden;background:var(--ph);display:grid;place-items:center;font-size:64px}
+.big img{width:100%;height:100%;object-fit:cover}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.dcast{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.dcast .who{background:var(--card);border-radius:12px;padding:6px 10px}
+.dcast .av{width:40px;height:40px}
+h3{font-size:18px;margin:8px 0 12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.box{display:none;margin:10px 0}.box textarea{width:100%;height:160px;font:14px system-ui;border-radius:10px;padding:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.box p{margin:0 0 6px;font-size:14px;color:var(--mut)}
+.box .chip{margin-top:6px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero .cover{max-width:240px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* ---------- IMAGENS (data URI). Chave = id da série (s1…) ou nome em chinês do ator ---------- */
+const COV={};
+const FOTO={};
+const CASAL={};
+
+/* ---------- SÉRIES DOS PRINTS: nº|chinês|pinyin|português|ep|atores|nota ---------- */
+const P=`1|我必须占有你|Wǒ Bìxū Zhànyǒu Nǐ|Eu preciso ter você|60||
+2|世子的禁忌之夜|Shìzǐ de Jìnjì zhī Yè|A noite proibida do herdeiro (príncipe herdeiro)|41||
+3|应聘当天，我和雇主领证了|Yìngpìn Dāngtiān, Wǒ hé Gùzhǔ Lǐngzhèng Le|No dia da entrevista, me casei com o patrão|76||
+4|你是世间璀璨|Nǐ Shì Shìjiān Cuǐcàn|Você é o brilho do mundo|61|刘润铭|
+5|俯首称臣|Fǔshǒu Chēngchén|Curvar a cabeça e se submeter|70||
+6|钟太太的继承反击|Zhōng Tàitai de Jìchéng Fǎnjī|O contra-ataque da herança da Sra. Zhong|76||
+7|退婚强嫁九千岁|Tuìhūn Qiángjià Jiǔqiānsuì|Rompi o noivado e me casei à força com o Nove Mil Anos|74||
+8|微光里的小情歌|Wēiguāng Lǐ de Xiǎo Qínggē|A pequena canção de amor na luz tênue|68||
+9|移巢|Yí Cháo|Mudar de ninho|70||
+10|一闪而婚，江先生他沦陷了|Yì Shǎn ér Hūn, Jiāng Xiānsheng Tā Lúnxiàn Le|Casamento relâmpago: o Sr. Jiang se rendeu|80||
+11|偏偏中意你|Piānpiān Zhòngyì Nǐ|Justo você me agrada|61||
+12|丈夫的换妻游戏|Zhàngfu de Huànqī Yóuxì|O jogo de troca de esposas do marido|44||
+13|欲望交易|Yùwàng Jiāoyì|Troca de desejos|52||
+14|先扯证，再谈心动|Xiān Chě Zhèng, Zài Tán Xīndòng|Primeiro o casamento no papel, depois o coração|76||
+15|季先生，新婚计划请签收|Jì Xiānsheng, Xīnhūn Jìhuà Qǐng Qiānshōu|Sr. Ji, por favor assine o plano de recém-casados|80||
+16|逃婚三年，江少的花心人设崩了|Táohūn Sān Nián, Jiāng Shào de Huāxīn Rénshè Bēng Le|Três anos fugindo do casamento: a imagem de conquistador do jovem Jiang ruiu|65||
+17|前辈，都是偶然吗|Qiánbèi, Dōu Shì Ǒurán Ma|Veterano, foi tudo coincidência?|50||
+18|暗涌|Àn Yǒng|Correnteza oculta|97|王云云|
+19|扬鞭策马赋倾城|Yángbiān Cèmǎ Fù Qīngchéng|Cavalgando a galope, a beleza que conquista cidades|61|王云云|
+20|许你不二之臣|Xǔ Nǐ Bú’èr zhī Chén|Prometo ser seu súdito fiel|82|王云云|
+21|闪婚老公太宠我|Shǎnhūn Lǎogōng Tài Chǒng Wǒ|Meu marido relâmpago me mima demais|90|王云云|
+22|女扮男装被千岁爷相中了要给我封妃|Nǚ Bàn Nánzhuāng Bèi Qiānsuìyé Xiàngzhòng Le Yào Gěi Wǒ Fēngfēi|Disfarçada de homem, o Mil Anos me escolheu e quer me fazer consorte|80|王云云,刘润铭|
+23|女扮男装被千岁爷相中了要给我封妃2|Nǚ Bàn Nánzhuāng Bèi Qiānsuìyé Xiàngzhòng Le Yào Gěi Wǒ Fēngfēi 2|Disfarçada de homem, o Mil Anos me escolheu e quer me fazer consorte 2|64|王云云,刘润铭|
+24|长公主始乱终弃后，他黑化了|Zhǎng Gōngzhǔ Shǐ Luàn Zhōng Qì Hòu, Tā Hēihuà Le|Depois que a princesa o seduziu e abandonou, ele escureceu|80|王云云|
+25|恨血为盟|Hèn Xuè Wéi Méng|Aliança de ódio e sangue|60|刘润铭|
+26|假贵女进阶录|Jiǎ Guìnǚ Jìnjiē Lù|Crônicas da falsa nobre que sobe de nível|75|刘润铭|
+27|万渣朝凰|Wàn Zhā Cháo Huáng|Dez mil canalhas diante da fênix|72|刘润铭|
+28|大婚当日，我陷入了循环|Dàhūn Dāngrì, Wǒ Xiànrù Le Xúnhuán|No dia do grande casamento, caí em um loop|67|刘润铭|`;
+
+/* ---------- SÉRIES DA PESQUISA (sem capa): chinês|pinyin ou título EN|português|ep|atores|nota ---------- */
+const R=`低声哄！宝贝，我只要你|Dī Shēng Hǒng! Bǎobèi, Wǒ Zhǐ Yào Nǐ|Fale baixinho! Querida, só quero você||朱一未,白昕怡|
+我死后相公和娃杀疯了|Wǒ Sǐ Hòu Xiānggōng Hé Wá Shā Fēng Le|Depois que morri, meu marido e minha filha enlouqueceram||朱一未,白昕怡|
+月染星辰|Yuè Rǎn Xīngchén|A lua tinge as estrelas||朱一未,白昕怡|
+好兔就吃窝边草|Hǎo Tù Jiù Chī Wō Biān Cǎo|Coelho bom também come a grama perto da toca||朱一未,白昕怡|
+与你擦肩而过|Yǔ Nǐ Cā Jiān Ér Guò|Cruzei por você sem notar||朱一未,白昕怡|
+顾门深深盼沉归|Gù Mén Shēnshēn Pàn Chén Guī|A casa Gu espera o retorno de Chen|81|朱一未,白昕怡|
+闪婚后夫人的大佬马甲藏不住了|Shǎnhūn Hòu Fūrén de Dàlǎo Mǎjiǎ Cáng Bù Zhù Le|Após o casamento relâmpago, os disfarces da esposa chefona não se escondem mais||朱一未,白昕怡|
+萌妻嫁到，陆指挥别装高冷了|Méng Qī Jià Dào, Lù Zhǐhuī Bié Zhuāng Gāolěng Le|A esposa fofa chegou: comandante Lu, pare de bancar o frio|81|朱一未,白昕怡|
+脱缰|Tuōjiāng|Rédeas soltas||張集駿|
+枕上承欢|Zhěn Shàng Chéng Huān|Carinhos no travesseiro||張集駿|
+被谢医生拒绝加好友99次|Bèi Xiè Yīshēng Jùjué Jiā Hǎoyǒu 99 Cì|Rejeitada 99 vezes pelo Dr. Xie ao pedir amizade||張集駿|
+爱在凤归时|Ài Zài Fèng Guī Shí|Amor no retorno da fênix||張集駿|
+长公主不可以|Zhǎng Gōngzhǔ Bù Kěyǐ|A princesa não pode||張集駿|
+逢君时花正开|Féng Jūn Shí Huā Zhèng Kāi|Quando te conheci, as flores desabrochavam||張集駿|novo
+倾城娇妻别招惹我|Qīngchéng Jiāoqī Bié Zhāorě Wǒ|Esposa deslumbrante, não me provoque||何健麒|
+我当替身月薪百万|Wǒ Dāng Tìshēn Yuèxīn Bǎiwàn|Sou dublê com salário de um milhão por mês||何健麒|
+陆少的隐婚罪妻|Lù Shào de Yǐnhūn Zuìqī|A esposa culpada do casamento secreto do jovem Lu||何健麒|
+迎凤归|Yíng Fèng Guī|Recebendo a fênix de volta||何健麒|
+话事人|Huà Shì Rén|Quem dá a palavra final||何健麒|
+深情诱引|Shēnqíng Yòuyǐn|Sedução apaixonada||何健麒|
+玫瑰陷落|Méiguī Xiànluò|A queda da rosa||何健麒|
+无所谓，霍爷夫人会出手|Wúsuǒwèi, Huò Yé Fūrén Huì Chūshǒu|Tanto faz, a esposa do mestre Huo vai agir||何健麒|
+闪婚后我成了大佬的掌中之物|Shǎnhūn Hòu Wǒ Chéng Le Dàlǎo de Zhǎngxīn zhī Wù|Após o casamento relâmpago, virei a joia do chefão|64|马小宇,张楚萱|
+掌心难逃|Zhǎngxīn Nántáo|Impossível escapar da palma da mão||马小宇|
+爱在夜幕降至时|Ài Zài Yèmù Jiàng Zhì Shí|Amor quando a noite cai||马小宇|
+许你一场悲欢|Xǔ Nǐ Yì Chǎng Bēihuān|Prometo te dar alegrias e tristezas||马小宇|
+|Captive Love from the Mob Boss (2024)|||马小宇,张楚萱|
+|Shining Light Claims All (2026)|||马小宇|
+|Kiss or Kill (2025)|||马小宇|
+厉总，你找错夫人了|Lì Zǒng, Nǐ Zhǎo Cuò Fūrén Le|Sr. Li, você escolheu a esposa errada|103|曾辉,韩雨彤|
+戏精美人且会撩得宠爱|Xìjīng Měirén Qiě Huì Liáo Dé Chǒng'ài|A bela atriz dramática que sabe flertar e ganha mimos|80|曾辉,韩雨彤|
+闪婚总裁都很穷|Shǎnhūn Zǒngcái Dōu Hěn Qióng|O presidente do casamento relâmpago é pobre||曾辉,韩雨彤|
+完蛋我养的小白脸是大佬|Wándàn Wǒ Yǎng de Xiǎobáiliǎn Shì Dàlǎo|Ih, o gigolô que sustento é o chefão||曾辉,韩雨彤|
+坠入春夜|Zhuìrù Chūnyè|Caindo na noite de primavera||曾辉,韩雨彤|
+太子爷他过分野|Tàizǐyé Tā Guòfèn Yě|O príncipe herdeiro é selvagem demais||曾辉|
+十八岁太奶奶驾到，重整家族荣耀|Shíbā Suì Tài Nǎinai Jià Dào, Chóngzhěng Jiāzú Róngyào|A bisavó de 18 anos chega para restaurar a honra da família||曾辉,李柯|
+穿越星河拥抱你|Chuānyuè Xīnghé Yōngbào Nǐ|Atravessando a Via Láctea para te abraçar|100|韩雨彤|
+姐，他真是我姐夫|Jiě, Tā Zhēn Shì Wǒ Jiěfu|Irmã, ele é mesmo meu cunhado||韩雨彤,沉思|
+好一个乖乖女|Hǎo Yí Gè Guāiguāi Nǚ|Que garota comportada||柯淳|
+顶级豪门总裁成了我的金丝雀|Dǐngjí Háomén Zǒngcái Chéng Le Wǒ de Jīnsīquè|O presidente da elite virou meu canário||柯淳|
+栀栀复栀栀|Zhīzhī Fù Zhīzhī|Gardênia, outra vez gardênia||柯淳|
+玫瑰藏于盛夏|Méiguī Cáng Yú Shèngxià|A rosa escondida em pleno verão||柯淳|
+傻子老公是千亿富豪|Shǎzi Lǎogōng Shì Qiānyì Fùháo|O marido bobo é bilionário||柯淳|
+情起御龙归|Qíng Qǐ Yùlóng Guī|O amor desperta no retorno do dragão imperial||柯淳|
+当星光坠入花海|Dāng Xīngguāng Zhuìrù Huāhǎi|Quando a luz das estrelas cai no mar de flores||柯淳|
+为你钟情|Wèi Nǐ Zhōngqíng|Apaixonado por você||柯淳|
+天降五宝，千亿爹地快投降|Tiān Jiàng Wǔ Bǎo, Qiānyì Diēdì Kuài Tóuxiáng|Cinco tesouros caídos do céu: papai bilionário, renda-se||沉思|
+漫长觊觎|Màncháng Jìyú|Longa cobiça||沉思|
+月光绣|Yuèguāng Xiù|Bordado ao luar||沉思|
+危婚|Wēi Hūn|Casamento em perigo||沉思|
+顾少宠妻上瘾|Gù Shào Chǒng Qī Shàngyǐn|O jovem Gu é viciado em mimar a esposa||沉思|
+|Falling under the Stars (2026)|||沉思|
+|The Unconventional Fate (2025)|||沉思|
+|Ye Yan (2024)|||李若琪|
+|Wo Yang De Xiao Bai Lian Shi Jing Quan Tai Zi Ye (2024)|||李若琪|
+|That Year Love Letter (2024)|||李若琪|
+|Yin Cha Yang Cuo Ai Shang Ni (2024)|||李若琪|
+|She Came out of the Abyss (2024)|||李若琪|
+|Xing Yun Shuang Bao: Die Di Mei Tian Du Zai Zhuang Qiong (2024)|||李若琪|
+引她入室|Yǐn Tā Rù Shì|Atraindo-a para dentro||曹天恺|
+试婚偏差值|Shì Hūn Piānchāzhí|Índice de desvio do casamento de teste||曹天恺|
+星星守护月亮|Xīngxīng Shǒuhù Yuèliang|As estrelas protegem a lua||曹天恺|
+温香软玉|Wēnxiāng Ruǎnyù|Jade macio e perfumado||曹天恺|
+名媛教母，拉太子下神坛|Míngyuán Jiàomǔ, Lā Tàizǐ Xià Shéntán|A madrinha da alta sociedade derruba o príncipe do altar||曹天恺|
+消逝的光芒|Xiāoshì de Guāngmáng|A luz que se apaga||曹天恺|
+他肆意妄为|Tā Sìyì Wàngwéi|Ele faz o que quer||曹天恺|
+契约系恋人|Qìyuē Xì Liànrén|Amantes por contrato||曹天恺|
+炙热眷恋|Zhìrè Juànliàn|Apego ardente||曹天恺|
+夫人她专治不服|Fūrén Tā Zhuān Zhì Bù Fú|A madame é especialista em domar rebeldes||李柯|
+夜色温柔|Yèsè Wēnróu|A noite é suave||李柯|
+入夜对她上瘾|Rùyè Duì Tā Shàngyǐn|Viciado nela ao anoitecer||李柯|
+今天裴总和月亮谈恋爱了吗|Jīntiān Péi Zǒng Hé Yuèliang Tán Liàn'ài Le Ma|O Sr. Pei já está namorando a lua hoje?||李柯,张翅|
+闪婚后，傅先生马甲藏不住了|Shǎnhūn Hòu, Fù Xiānsheng Mǎjiǎ Cáng Bù Zhù Le|Após o casamento relâmpago, os disfarces do Sr. Fu não se escondem mais||孙樾|
+哎呀！皇后娘娘来打工|Āiyā! Huánghòu Niángniang Lái Dǎgōng|Ai! A imperatriz veio trabalhar||孙樾|
+季总你的马甲叒掉了|Jì Zǒng Nǐ de Mǎjiǎ Ruò Diào Le|Sr. Ji, seu disfarce caiu de novo||孙樾|
+重生后被渣男死对头宠上天|Chóngshēng Hòu Bèi Zhānán Sǐduìtóu Chǒng Shàngtiān|Renascida, fui mimada pelo arqui-inimigo do canalha||孙樾|
+爱来时静悄悄|Ài Lái Shí Jìng Qiāoqiāo|O amor chega em silêncio||孙樾|
+总裁夫人我当腻了|Zǒngcái Fūrén Wǒ Dāng Nì Le|Cansei de ser a esposa do presidente|98|孙樾,韩雨彤|
+穆总的天价新娘|Mù Zǒng de Tiānjià Xīnniáng|A noiva milionária do Sr. Mu||孙樾|
+霸爱成瘾|Bà Ài Chéngyǐn|Amor dominador vira vício||孙樾|
+丢手绢|Diū Shǒujuàn|Jogo do lenço||张楚萱|
+|My Cold Ex-Husband Flirts with Me (2024)|||张楚萱|
+|Love You Forever (2024)|||张楚萱|
+|Chou Nv Hou Ma Ni Xi Gong Lve (2024)|||张楚萱|
+|Tian Cai San Bao, Gao Leng Die Di Shi Ba Zong (2023)|||张楚萱|
+|Chuan Cheng Nue Wen Nv Zhu Wo PUA Nan Zhu (2024)|||张楚萱|
+一家三口在同班|Yījiā Sān Kǒu Zài Tóngbān|A família de três na mesma turma||张翅|
+那年冬至|Nà Nián Dōngzhì|Aquele solstício de inverno||张翅|
+渐染|Jiànrǎn|Tingindo aos poucos||张翅|
+少年歌行|Shàonián Gēxíng|Canção do jovem andarilho||张翅|
+破笼|Pòlóng|Rompendo a gaiola||张翅|
+一叶众生|Yí Yè Zhòngshēng|Uma folha, todos os seres||李柯|
+曼陀罗|Màntuóluó|Flor de datura||李柯,沉思|
+千金谋|Qiānjīn Móu|A estratégia da herdeira||韩雨彤|
+老公请和我恋爱吧|Lǎogōng Qǐng Hé Wǒ Liàn'ài Ba|Marido, por favor namore comigo||韩雨彤|
+爱我万岁|Ài Wǒ Wànsuì|Viva o amor por mim||韩雨彤|
+黄雀风|Huángquè Fēng|O vento do pardal-amarelo||韩雨彤|
+二嫁上上签|Èr Jià Shàngshàng Qiān|O segundo casamento é a sorte grande||韩雨彤|
+诱你偷香|Yòu Nǐ Tōu Xiāng|Seduzindo você a roubar o perfume||曾辉,韩雨彤|
+别惹盛少的心尖宠|Bié Rě Shèng Shào de Xīnjiān Chǒng|Não mexa com o xodó do jovem Sheng|100|胡家豪|
+入夜玫瑰|Rù Yè Méiguī|Rosa ao anoitecer|80|胡家豪|
+一刻千金|Yí Kè Qiānjīn|Cada instante vale ouro||胡家豪|
+总裁的闪婚甜妻|Zǒngcái de Shǎnhūn Tiánqī|A doce esposa relâmpago do presidente||胡家豪|
+昭昭婉心|Zhāozhāo Wǎnxīn|O coração gentil de Zhaozhao||胡家豪|
+失控炙宠|Shīkòng Zhì Chǒng|Paixão ardente fora de controle||胡家豪|
+替嫁后，傅少宠我入怀|Tì Jià Hòu, Fù Shào Chǒng Wǒ Rù Huái|Casei no lugar dela, e o jovem Fu me acolheu nos braços||胡家豪|
+错把老公当玄孙|Cuò Bǎ Lǎogōng Dàng Xuánsūn|Confundi meu marido com meu tataraneto|69|胡家豪|
+娇骨|Jiāo Gǔ|Ossos delicados||胡家豪|`;
+
+const S=[];
+P.split('\n').forEach(l=>{const f=l.split('|');S.push({id:'s'+f[0],n:+f[0],zh:f[1],py:f[2],pt:f[3],ep:f[4],cast:f[5]?f[5].split(','):[],nota:f[6]||''})});
+R.split('\n').forEach((l,i)=>{const f=l.split('|'),n=29+i;S.push({id:'s'+n,n,zh:f[0],py:f[1],pt:f[2],ep:f[3],cast:f[4]?f[4].split(','):[],nota:f[5]||''})});
+
+/* ---------- ATORES ---------- */
+const A=[
+{zh:'朱一未',py:'Zhū Yīwèi',nasc:'1998-04-18',local:'',rel:'Casado com 白昕怡 (Bái Xīnyí)',par:'白昕怡',obs:''},
+{zh:'白昕怡',py:'Bái Xīnyí',nasc:'1996-03-25',local:'',rel:'Casada com 朱一未 (Zhū Yīwèi)',par:'朱一未',obs:''},
+{zh:'張集駿',py:'Zhāng Jíjùn',nasc:'',local:'',rel:'',obs:''},
+{zh:'王云云',py:'Wáng Yúnyún',nasc:'2000-03-11',local:'Wuhan, Hubei',rel:'',obs:''},
+{zh:'胡家豪',py:'Hú Jiāháo',nasc:'1997-03-06',local:'Chengdu, Sichuan',rel:'',obs:'Também cantor (nome em inglês: Alvin). Participou do reality “Youth With You” (青春有你) em 2019. Faz dramas longos e, desde 2024, séries curtas.',duv:'Confirme se é este 胡家豪: os dados são do cantor/ator nascido em Chengdu.'},
+{zh:'何健麒',py:'Hé Jiànqí',nasc:'1995-02-26',local:'Zhaoqing, Guangdong',rel:'',obs:'Ator do ano “Shining” no Hengdian Micro-Drama Night 2026 (com 马小宇 e outros). Data de nascimento de fonte secundária.'},
+{zh:'马小宇',py:'Mǎ Xiǎoyǔ',nasc:'1999-08-16',local:'Anhui',rel:'',obs:'Ator do ano “Shining” no Hengdian Micro-Drama Night 2026 (com 何健麒 e outros).'},
+{zh:'曾辉',py:'Zēng Huī',nasc:'1998-03-17',local:'Xinyang, Henan',rel:'',obs:'Ator mais notado de séries curtas no Baidu 2024.'},
+{zh:'韩雨彤',py:'Hán Yǔtóng',nasc:'',local:'Shijiazhuang, Hebei',rel:'',obs:'Nascimento: as fontes divergem entre 11/12/1996 e 11/12/1997. Mestrado em atuação pelo Conservatório de Música de Tianjin. Atriz da 听花岛.'},
+{zh:'柯淳',py:'Kē Chún',nasc:'2000-10-28',local:'Yueyang, Hunan',rel:'',obs:'Selecionado para o programa “Estrela Mar Imenso” (星辰大海) 2026 do Canal de Cinema pela via regular.'},
+{zh:'沉思',py:'Chén Sī',nasc:'1999-06-10',local:'Liaoning',rel:'',obs:'Nome verdadeiro: 陈思 (Chén Sī). Selecionado pela Hongguo para o programa “Estrela Mar Imenso” 2026, com a série 曼陀罗 como trabalho de destaque.'},
+{zh:'李若琪',py:'Lǐ Ruòqí',nasc:'1999-07-23',local:'Shenyang, Liaoning',rel:'',obs:''},
+{zh:'闵杰',py:'Mǐn Jié',nasc:'1999-11-08',local:'',rel:'',obs:'Também escrito 闵傑. Séries a pesquisar.'},
+{zh:'曹天恺',py:'Cáo Tiānkǎi',nasc:'1989-06-01',local:'Jiangyin, Jiangsu',rel:'',obs:'Nome de nascimento: 曹云航 (Cáo Yúnháng). Títulos de fonte secundária.'},
+{zh:'李柯',py:'Lǐ Kē',nasc:'2000-12-13',local:'Luoyang, Henan',rel:'',obs:'Atriz de séries curtas contratada pela 听花岛 desde 2024. Primeira atriz da Hongguo a passar de 2 milhões de seguidores.',duv:'Os dados são de 李柯以 (Lǐ Kēyǐ), confirmados em várias fontes. Confirme se é ela que você quis dizer com 李柯.'},
+{zh:'孙樾',py:'Sūn Yuè',nasc:'1997-01-29',local:"Xi'an",rel:'',obs:'Nome de nascimento: 孙越 (Sūn Yuè). Formado em Teatro pela Zhejiang Media College.'},
+{zh:'张楚萱',py:'Zhāng Chǔxuān',nasc:'1996-11-09',local:'Sichuan',rel:'',obs:'Formada em Teatro pela Sichuan Film and Television University (2019).'},
+{zh:'张翅',py:'Zhāng Chì',nasc:'',local:'',rel:'',obs:'Selecionado pela Hongguo para a turma de séries curtas do programa “Estrela Mar Imenso” (星辰大海) 2026 do Canal de Cinema, com 一家三口在同班 como trabalho de destaque.'},
+{zh:'刘润铭',py:'Liú Rùnmíng',nasc:'1999-11-24',local:'',rel:'',obs:''}];
+const AM=Object.fromEntries(A.map(a=>[a.zh,a]));
+const SM=Object.fromEntries(S.map(s=>[s.id,s]));
+const byActor=zh=>S.filter(s=>s.cast.includes(zh));
+
+/* ---------- estado ---------- */
+const KEY='scc-assistidas-v1';
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let W=new Set(load(KEY,[]));
+let st=Object.assign({tab:'series',f:'todas'},load('scc-ui',{}));
+let q='',stack=[],today=localDay();
+
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const PEND='<span class="pend">a preencher</span>';
+function localDay(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function idade(iso){const [y,m,d]=iso.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;return a}
+const fdata=iso=>{const [y,m,d]=iso.split('-');return d+'/'+m+'/'+y};
+const title=s=>s.pt||s.py;
+const sub=s=>s.zh?esc(s.zh):'<span class="pend">chinês a confirmar</span>';
+
+const av=(zh,cls='av')=>`<span class="${cls}">${FOTO[zh]?`<img src="${FOTO[zh]}" alt="">`:'👤'}</span>`;
+const cover=(s,badge)=>`<button class="cover" data-s="${s.id}" aria-label="Abrir ${esc(title(s))}">${COV[s.id]?`<img src="${COV[s.id]}" alt="">`:'<div class="ph">🎬</div>'}${badge?`<span class="badge">#${s.n}${s.ep?' · '+s.ep+' ep.':''}</span>`:''}</button>`;
+const who=zh=>{const a=AM[zh];return `<button class="who" data-a="${esc(zh)}">${av(zh)}<span><b>${esc(a?a.py:zh)}</b><small>${esc(zh)}</small></span></button>`};
+const wbtn=s=>`<button class="watch${W.has(s.id)?' on':''}" data-w="${s.id}">${W.has(s.id)?'✓ Assistida':'Marcar como assistida'}</button>`;
+const tagN=s=>s.nota?` <span class="tag">${esc(s.nota)}</span>`:'';
+
+function scard(s){return `<article class="card${W.has(s.id)?' on':''}">${cover(s,1)}<div class="cbody">
+<button class="t" data-s="${s.id}">${esc(title(s))}${tagN(s)}</button><div class="zh">${sub(s)}</div>
+${s.cast.length?`<ul class="cast">${s.cast.map(z=>'<li>'+who(z)+'</li>').join('')}</ul>`:''}${wbtn(s)}</div></article>`}
+
+function facts(a){return `<dl class="facts"><dt>Nascimento</dt><dd>${a.nasc?fdata(a.nasc)+' · '+idade(a.nasc)+' anos':PEND}</dd>
+<dt>Cidade</dt><dd>${a.local?esc(a.local):PEND}</dd><dt>Relação</dt><dd>${a.rel?esc(a.rel):PEND}</dd></dl>
+${a.par?`<div class="couple"><span class="ph2">${CASAL[a.zh]||CASAL[a.par]?`<img src="${CASAL[a.zh]||CASAL[a.par]}" alt="">`:'👤👤'}</span><span><b>Foto do casal</b><br>${CASAL[a.zh]||CASAL[a.par]?esc(a.zh+' e '+a.par):'<span class="pend">a preencher</span>'}</span></div>`:''}
+${a.duv?`<div class="warn">⚠ ${esc(a.duv)}</div>`:''}${a.obs?`<div class="obs">${esc(a.obs)}</div>`:''}`}
+
+function acard(a){const ss=byActor(a.zh);return `<article class="acard"><button class="ahead" data-a="${esc(a.zh)}">${av(a.zh)}<span><span class="py">${esc(a.py)}</span><span class="zh" style="display:block">${esc(a.zh)}</span></span></button>
+${facts(a)}${ss.length?`<div class="car">${ss.slice(0,4).map(s=>`<div class="mini">${cover(s,0)}<button data-s="${s.id}">${esc(title(s))}</button></div>`).join('')}</div>
+${ss.length>4?`<button class="more" data-a="${esc(a.zh)}">Exibir mais (${ss.length})</button>`:''}`:'<div class="obs">Séries: a preencher</div>'}</article>`}
+
+function matchS(s,t){return norm([s.zh,s.py,s.pt,...s.cast,...s.cast.map(z=>AM[z]?.py)].join(' ')).includes(t)}
+function matchA(a,t){return norm([a.zh,a.py].join(' ')).includes(t)}
+
+function header(){const hd=document.getElementById('hd');
+if(stack.length){hd.innerHTML=`<h1>Minhas séries curtas <span>chinesas</span></h1><button class="back" data-back>← Voltar</button>`;return}
+hd.innerHTML=`<h1>Minhas séries curtas <span>chinesas</span></h1><input id="q" type="search" placeholder="Buscar título, pinyin, português ou ator" value="${esc(q)}" autocomplete="off">
+<div class="tabs" role="tablist"><button data-tab="series" class="${st.tab==='series'?'on':''}">Séries</button><button data-tab="atores" class="${st.tab==='atores'?'on':''}">Atores</button></div>`;
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;body()})}
+
+function body(){const m=document.getElementById('main'),t=norm(q.trim());
+if(stack.length){const v=stack[stack.length-1];m.innerHTML=v.t==='a'?actorView(v.k):seriesView(v.k);return}
+if(st.tab==='series'){let list=S.filter(s=>!t||matchS(s,t));
+ if(st.f==='sim')list=list.filter(s=>W.has(s.id));if(st.f==='nao')list=list.filter(s=>!W.has(s.id));
+ m.innerHTML=`<div class="bar"><span class="count"><b>${W.size}</b> de ${S.length} assistidas</span>
+ ${[['todas','Todas'],['sim','Assistidas'],['nao','Não assistidas']].map(([k,l])=>`<button class="chip${st.f===k?' on':''}" data-f="${k}">${l}</button>`).join('')}
+ <button class="chip" id="copy">Copiar lista de assistidas</button><button class="chip" id="imp">Importar lista</button></div>
+ <div class="box" id="copybox"><textarea readonly></textarea></div>
+ <div class="box" id="impbox"><p>Cole aqui a lista copiada (linhas que começam com #número). As séries serão marcadas como assistidas.</p><textarea id="imptxt"></textarea><button class="chip on" id="impok">Importar</button></div>
+ ${list.length?`<div class="grid">${list.map(scard).join('')}</div>`:'<p class="empty">Nenhuma série encontrada.</p>'}`}
+else{const list=A.filter(a=>!t||matchA(a,t)||byActor(a.zh).some(s=>matchS(s,t)));
+ m.innerHTML=list.length?`<div class="actors">${list.map(acard).join('')}</div>`:'<p class="empty">Nenhum ator encontrado.</p>'}}
+
+function actorView(zh){const a=AM[zh];if(!a)return '<p class="empty">Ator não encontrado.</p>';const ss=byActor(zh);
+return `<section class="hero">${av(zh,'big')}<div><h2>${esc(a.py)}</h2><div class="zh" style="margin-bottom:12px">${esc(a.zh)}</div>${facts(a)}</div></section>
+<h3>Séries (${ss.length})</h3>${ss.length?`<div class="grid">${ss.map(scard).join('')}</div>`:'<p class="empty">Séries: a preencher</p>'}`}
+
+function seriesView(id){const s=SM[id];const key=encodeURIComponent(s.zh||s.py.replace(/\s*\(\d{4}\)$/,''));
+return `<section class="hero">${cover(s,1)}<div><h2>${esc(title(s))}${tagN(s)}</h2><div class="zh">${sub(s)}</div>
+<p style="margin:10px 0 0">${s.ep?esc(s.ep)+' episódios':'Episódios: '+PEND}</p>
+<div class="dcast">${s.cast.length?s.cast.map(who).join(''):'<span class="pend">Atores a preencher</span>'}</div>${wbtn(s)}
+<div class="links"><a href="https://mydramalist.com/search?q=${key}" target="_blank" rel="noopener">Buscar no MyDramaList</a><a href="https://search.douban.com/movie/subject_search?search_text=${key}" target="_blank" rel="noopener">Buscar no Douban</a></div></div></section>`}
+
+function render(){header();body()}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),1800)}
+
+/* ---------- navegação: o botão "voltar" do celular volta uma tela dentro do app ---------- */
+function go(v){stack.push(Object.assign(v,{y:scrollY}));history.pushState({d:stack.length},'');render();scrollTo(0,0)}
+function back(){if(stack.length)history.back()}
+addEventListener('popstate',()=>{const v=stack.pop();render();scrollTo(0,v?v.y:0)});
+
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let el;
+if(el=g('[data-w]')){const id=el.dataset.w;W.has(id)?W.delete(id):W.add(id);save(KEY,[...W]);const y=scrollY;body();scrollTo(0,y);return}
+if(el=g('[data-back]')){back();return}
+if(el=g('[data-a]')){go({t:'a',k:el.dataset.a});return}
+if(el=g('[data-s]')){go({t:'s',k:el.dataset.s});return}
+if(el=g('[data-tab]')){st.tab=el.dataset.tab;save('scc-ui',st);render();return}
+if(el=g('[data-f]')){st.f=el.dataset.f;save('scc-ui',st);body();return}
+if(g('#imp')){const b=document.getElementById('impbox');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block')document.getElementById('imptxt').focus();return}
+if(g('#impok')){const txt=document.getElementById('imptxt').value;let n=0;
+ for(const m of txt.matchAll(/^\s*#(\d+)/gm)){const id='s'+m[1];if(SM[id]&&!W.has(id)){W.add(id);n++}}
+ save(KEY,[...W]);body();toast(n?n+' série(s) marcada(s) como assistida(s)':'Nenhuma série nova encontrada');return}
+if(g('#copy')){const txt=S.filter(s=>W.has(s.id)).map(s=>`#${s.n} ${title(s)}${s.zh?' ('+s.zh+')':''}`).join('\n')||'(nenhuma série assistida)';
+ const show=()=>{const b=document.getElementById('copybox');b.style.display='block';const ta=b.querySelector('textarea');ta.value=txt;ta.focus();ta.select();toast('Selecione e copie o texto')};
+ try{navigator.clipboard.writeText(txt).then(()=>toast('Lista copiada'),show)}catch(err){show()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)back()});
+const tick=()=>{const d=localDay();if(d!==today){today=d;render()}};
+document.addEventListener('visibilitychange',tick);setInterval(tick,600000);
+render();
+
+/* ---------- app instalável: funciona offline ---------- */
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
